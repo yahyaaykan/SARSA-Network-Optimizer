@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARSA | Akıllı Ağ Analizi ve Yönlendirme</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="neon-text">SARSA</span>
+                <span class="sub-text">Network AI</span>
+            </div>
+            
+            <div class="control-group">
+                <h3>RL Parametreleri</h3>
+                <div class="input-field">
+                    <label>Öğrenme Oranı (α)</label>
+                    <input type="range" id="alpha" min="0.01" max="1" step="0.01" value="0.1">
+                    <span id="alpha-val">0.10</span>
+                </div>
+                <div class="input-field">
+                    <label>İndirim Faktörü (γ)</label>
+                    <input type="range" id="gamma" min="0.1" max="1" step="0.01" value="0.9">
+                    <span id="gamma-val">0.90</span>
+                </div>
+                <div class="input-field">
+                    <label>Keşif Oranı (ε)</label>
+                    <input type="range" id="epsilon" min="0" max="1" step="0.01" value="0.2">
+                    <span id="epsilon-val">0.20</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Ağ Durumu</h3>
+                <button id="add-packet" class="btn-primary">Paket Gönder</button>
+                <button id="reset-q" class="btn-secondary">Q-Table Sıfırla</button>
+                <button id="toggle-traffic" class="btn-secondary">Dinamik Trafik: <span id="traffic-status">AÇIK</span></button>
+            </div>
+
+            <div class="stats-card">
+                <h3>İstatistikler</h3>
+                <div class="stat-item">
+                    <span>Toplam Paket:</span>
+                    <span id="total-packets">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Ortalama Ödül:</span>
+                    <span id="avg-reward">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Simulation Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="status-indicator">
+                    <div class="pulse"></div>
+                    <span>Sistem Aktif: SARSA Yönlendirme Algoritması Çalışıyor</span>
+                </div>
+                <div class="node-info" id="node-info">
+                    Bir router seçin...
+                </div>
+            </header>
+            
+            <div class="canvas-wrapper">
+                <canvas id="networkCanvas"></canvas>
+            </div>
+
+            <footer class="bottom-panel">
+                <div class="panel-header">
+                    <h3>Canlı Q-Table Analizi</h3>
+                    <div class="reward-legend">
+                        <span class="legend-item"><i style="background: #00ff88"></i> Hızlı (+10)</span>
+                        <span class="legend-item"><i style="background: #ffcc00"></i> Normal (0)</span>
+                        <span class="legend-item"><i style="background: #ff3366"></i> Gecikme (-5)</span>
+                    </div>
+                </div>
+                <div class="q-table-container">
+                    <table id="q-table">
+                        <thead>
+                            <tr id="q-table-header">
+                                <th>Durum (Router)</th>
+                                <!-- Actions will be injected here -->
+                            </tr>
+                        </thead>
+                        <tbody id="q-table-body">
+                            <!-- Data will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="sarsa.js"></script>
+    <script src="network.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
